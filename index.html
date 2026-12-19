@@ -7,307 +7,192 @@
 <title>SpeakEasy | اتكلم أمريكي</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f5f5fa;
+  color:#22243c;
+  font-family:Tahoma,Arial,sans-serif;
 }
 
-body {
-  margin: 0;
-  background: #f5f5fa;
-  color: #22243c;
-  font-family: Tahoma, Arial, sans-serif;
+.app{max-width:850px;margin:auto;padding:18px}
+
+header{
+  background:linear-gradient(135deg,#5546c8,#8975f5);
+  color:white;padding:28px 20px;border-radius:22px;
+  text-align:center;margin-bottom:18px;
 }
 
-.app {
-  max-width: 850px;
-  margin: auto;
-  padding: 18px;
+header h1{margin:0 0 10px;font-size:30px}
+header p{margin:0;line-height:1.8}
+
+.progress-box{
+  background:white;padding:15px;border-radius:15px;
+  margin-bottom:18px;
 }
 
-header {
-  background: linear-gradient(135deg,#5546c8,#8975f5);
-  color: white;
-  padding: 28px 20px;
-  border-radius: 22px;
-  text-align: center;
-  margin-bottom: 18px;
+.progress-top{
+  display:flex;justify-content:space-between;
+  margin-bottom:9px;font-size:14px;
 }
 
-header h1 {
-  margin: 0 0 10px;
-  font-size: 30px;
+.progress-track{
+  height:10px;background:#e9e7f5;
+  border-radius:20px;overflow:hidden;
 }
 
-header p {
-  margin: 0;
-  line-height: 1.8;
+.progress-fill{
+  width:0%;height:100%;background:#6655db;
+  transition:.3s;
 }
 
-.progress-box {
-  background: white;
-  padding: 15px;
-  border-radius: 15px;
-  margin-bottom: 18px;
+.tabs{
+  display:flex;gap:8px;overflow-x:auto;
+  padding-bottom:10px;margin-bottom:12px;
 }
 
-.progress-top {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 9px;
-  font-size: 14px;
+.tab{
+  border:none;background:white;color:#514a78;
+  padding:12px 17px;border-radius:12px;
+  cursor:pointer;white-space:nowrap;font-size:14px;
 }
 
-.progress-track {
-  height: 10px;
-  background: #e9e7f5;
-  border-radius: 20px;
-  overflow: hidden;
+.tab.active{background:#6554d9;color:white}
+
+.section{
+  display:none;background:white;border-radius:18px;
+  padding:20px;margin-bottom:18px;
 }
 
-.progress-fill {
-  width: 0%;
-  height: 100%;
-  background: #6655db;
-  transition: .3s;
+.section.active{display:block}
+
+h2{margin-top:0;color:#5144bb}
+h3{color:#5144bb}
+
+.card{
+  background:#f7f6ff;border:1px solid #e9e6ff;
+  border-radius:15px;padding:16px;margin:12px 0;
 }
 
-.tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+.letter{
+  font-size:55px;font-weight:bold;color:#5e4bd1;
+  text-align:center;direction:ltr;
 }
 
-.tab {
-  border: none;
-  background: white;
-  color: #514a78;
-  padding: 12px 17px;
-  border-radius: 12px;
-  cursor: pointer;
-  white-space: nowrap;
-  font-size: 14px;
+.word{
+  font-size:32px;font-weight:bold;
+  direction:ltr;text-align:center;margin:12px;
+  overflow-wrap:anywhere;
 }
 
-.tab.active {
-  background: #6554d9;
-  color: white;
+.arabic{
+  text-align:center;color:#777;
+  font-size:17px;margin:10px;
 }
 
-.section {
-  display: none;
-  background: white;
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 18px;
+button{font-family:inherit}
+
+.action{
+  border:none;border-radius:11px;padding:12px 17px;
+  background:#6655db;color:white;cursor:pointer;
+  margin:4px;font-size:14px;
 }
 
-.section.active {
-  display: block;
+.action.secondary{background:#ece9ff;color:#5144bb}
+.action.green{background:#159b73;color:white}
+.action.red{background:#d94d68;color:white}
+.action:disabled{opacity:.5;cursor:not-allowed}
+
+input,textarea,select{
+  width:100%;padding:14px;border:1px solid #ddd9ef;
+  border-radius:11px;font-size:16px;margin:8px 0;
+  font-family:inherit;background:white;
 }
 
-h2 {
-  margin-top: 0;
-  color: #5144bb;
+textarea{resize:vertical;line-height:1.8}
+input:focus,textarea:focus{outline:2px solid #aaa0f5}
+
+.controls{
+  display:flex;flex-wrap:wrap;
+  justify-content:center;gap:5px;margin-top:12px;
 }
 
-h3 {
-  color: #5144bb;
+.speed-options{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:7px;margin:12px 0;
 }
 
-.card {
-  background: #f7f6ff;
-  border: 1px solid #e9e6ff;
-  border-radius: 15px;
-  padding: 16px;
-  margin: 12px 0;
+.speed-option{
+  border:1px solid #ddd9ef;background:#f8f7ff;
+  color:#5144bb;padding:12px 5px;
+  border-radius:10px;cursor:pointer;
 }
 
-.letter {
-  font-size: 55px;
-  font-weight: bold;
-  color: #5e4bd1;
-  text-align: center;
-  direction: ltr;
+.speed-option.active{background:#6655db;color:white}
+
+.speed-option small{
+  display:block;margin-top:5px;
 }
 
-.word {
-  font-size: 32px;
-  font-weight: bold;
-  direction: ltr;
-  text-align: center;
-  margin: 12px;
+.syllables{
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:8px;direction:ltr;margin:20px 0;
 }
 
-.arabic {
-  text-align: center;
-  color: #777;
-  font-size: 17px;
-  margin: 10px;
+.syllable{
+  padding:13px 16px;background:#eeeaff;
+  border:2px solid #ddd6ff;border-radius:12px;
+  color:#5546c8;font-size:23px;font-weight:bold;
 }
 
-button {
-  font-family: inherit;
+.syllable.stressed{
+  background:#fff0d8;border-color:#efa83e;
+  color:#9a5700;transform:translateY(-3px);
 }
 
-.action {
-  border: none;
-  border-radius: 11px;
-  padding: 12px 17px;
-  background: #6655db;
-  color: white;
-  cursor: pointer;
-  margin: 4px;
-  font-size: 14px;
+.stress-note{
+  text-align:center;color:#777;line-height:1.8;
 }
 
-.action.secondary {
-  background: #ece9ff;
-  color: #5144bb;
+.example-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
 }
 
-.action.green {
-  background: #159b73;
+.example{
+  background:#f7f6ff;border:1px solid #e9e6ff;
+  border-radius:12px;padding:13px;text-align:center;
+  cursor:pointer;color:#5144bb;
 }
 
-.action.red {
-  background: #d94d68;
+.example strong{
+  display:block;direction:ltr;
+  font-size:20px;margin-bottom:8px;
 }
 
-.action:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.status{
+  color:#6554d9;text-align:center;
+  min-height:25px;margin-top:12px;line-height:1.8;
 }
 
-input, textarea, select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #ddd9ef;
-  border-radius: 11px;
-  font-size: 16px;
-  margin: 8px 0;
-  font-family: inherit;
+.hint{
+  background:#fff8e8;padding:13px;border-radius:12px;
+  line-height:1.8;color:#77551c;margin:12px 0;
 }
 
-input:focus, textarea:focus {
-  outline: 2px solid #aaa0f5;
+.footer{
+  text-align:center;color:#999;padding:20px;font-size:13px;
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  margin-top: 12px;
-}
+[dir="ltr"]{unicode-bidi:embed}
 
-.speed-options {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 7px;
-  margin: 12px 0;
-}
-
-.speed-option {
-  border: 1px solid #ddd9ef;
-  background: #f8f7ff;
-  color: #5144bb;
-  padding: 12px 5px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.speed-option.active {
-  background: #6655db;
-  color: white;
-}
-
-.speed-option small {
-  display: block;
-  margin-top: 5px;
-}
-
-.syllables {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  direction: ltr;
-  margin: 20px 0;
-}
-
-.syllable {
-  padding: 13px 16px;
-  background: #eeeaff;
-  border: 2px solid #ddd6ff;
-  border-radius: 12px;
-  color: #5546c8;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.syllable.stressed {
-  background: #fff0d8;
-  border-color: #efa83e;
-  color: #9a5700;
-  transform: translateY(-3px);
-}
-
-.stress-note {
-  text-align: center;
-  color: #777;
-  line-height: 1.8;
-}
-
-.example-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
-  gap: 10px;
-}
-
-.example {
-  background: #f7f6ff;
-  border-radius: 12px;
-  padding: 13px;
-  text-align: center;
-}
-
-.example strong {
-  display: block;
-  direction: ltr;
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.status {
-  color: #6554d9;
-  text-align: center;
-  min-height: 25px;
-  margin-top: 12px;
-}
-
-.hint {
-  background: #fff8e8;
-  padding: 13px;
-  border-radius: 12px;
-  line-height: 1.8;
-  color: #77551c;
-  margin: 12px 0;
-}
-
-.footer {
-  text-align: center;
-  color: #999;
-  padding: 20px;
-  font-size: 13px;
-}
-
-@media(max-width:480px) {
-  .app { padding: 12px; }
-  .speed-options { grid-template-columns: repeat(2,1fr); }
-  header h1 { font-size: 25px; }
+@media(max-width:480px){
+  .app{padding:12px}
+  .speed-options{grid-template-columns:repeat(2,1fr)}
+  header h1{font-size:25px}
+  .section{padding:15px}
 }
 </style>
 </head>
@@ -318,7 +203,7 @@ input:focus, textarea:focus {
 <header>
   <h1>SpeakEasy</h1>
   <p>اتعلم النطق الأمريكي خطوة بخطوة 🇺🇸</p>
-  <p>اسمع، كرر، وتدرّب حتى تتحدث بثقة.</p>
+  <p>اسمع، كرر، وتدرب حتى تتحدث بثقة.</p>
 </header>
 
 <div class="progress-box">
@@ -336,11 +221,12 @@ input:focus, textarea:focus {
   <button class="tab" data-section="sounds">الأصوات</button>
   <button class="tab" data-section="words">الكلمات</button>
   <button class="tab" data-section="sentences">الجمل</button>
-  <button class="tab" data-section="custom">كلمتي الخاصة</button>
+  <button class="tab" data-section="custom">اكتب وتعلم</button>
   <button class="tab" data-section="practice">التدريب</button>
 </div>
 
 <!-- الحروف -->
+
 <section class="section active" id="letters">
   <h2>تعلم الحروف الإنجليزية</h2>
   <p>اختاري حرفًا لسماع اسمه وصوته.</p>
@@ -365,6 +251,7 @@ input:focus, textarea:focus {
 </section>
 
 <!-- الأصوات -->
+
 <section class="section" id="sounds">
   <h2>أصوات الحروف</h2>
 
@@ -376,6 +263,7 @@ input:focus, textarea:focus {
   <div class="card">
     <div class="word" id="soundWord">CAT</div>
     <div class="arabic" id="soundArabic">كات</div>
+
     <div class="controls">
       <button class="action" onclick="speakSoundWord()">🔊 اسمع الكلمة</button>
       <button class="action secondary" onclick="speakSoundParts()">🎧 اسمع الأصوات</button>
@@ -389,6 +277,7 @@ input:focus, textarea:focus {
 </section>
 
 <!-- الكلمات -->
+
 <section class="section" id="words">
   <h2>تعلم الكلمات</h2>
   <p>استمع إلى الكلمة وكرر نطقها.</p>
@@ -396,10 +285,27 @@ input:focus, textarea:focus {
   <div class="card">
     <div class="word" id="wordDisplay">APPLE</div>
     <div class="arabic" id="wordArabic">أَپُل</div>
+
     <div class="controls">
       <button class="action" onclick="speakCurrentWord()">🔊 اسمع</button>
       <button class="action secondary" onclick="speakCurrentWordSlow()">🐢 ببطء</button>
       <button class="action green" onclick="completeWord()">✓ حفظت الكلمة</button>
+    </div>
+
+    <h3 style="text-align:center">سرعة نطق الكلمة</h3>
+    <div class="speed-options">
+      <button class="speed-option" data-speed=".5" onclick="setSpeed(.5,this)">
+        بطيء جدًا<small>0.5x</small>
+      </button>
+      <button class="speed-option" data-speed=".75" onclick="setSpeed(.75,this)">
+        بطيء<small>0.75x</small>
+      </button>
+      <button class="speed-option active" data-speed="1" onclick="setSpeed(1,this)">
+        طبيعي<small>1x</small>
+      </button>
+      <button class="speed-option" data-speed="1.15" onclick="setSpeed(1.15,this)">
+        سريع<small>1.15x</small>
+      </button>
     </div>
   </div>
 
@@ -410,16 +316,34 @@ input:focus, textarea:focus {
 </section>
 
 <!-- الجمل -->
+
 <section class="section" id="sentences">
   <h2>تدرب على الجمل</h2>
 
   <div class="card">
     <div class="word" id="sentenceDisplay">How are you?</div>
     <div class="arabic" id="sentenceArabic">كيف حالك؟</div>
+
     <div class="controls">
       <button class="action" onclick="speakSentence()">🔊 اسمع الجملة</button>
       <button class="action secondary" onclick="speakSentenceSlow()">🐢 ببطء</button>
       <button class="action green" onclick="completeSentence()">✓ أتقنتها</button>
+    </div>
+
+    <h3 style="text-align:center">سرعة نطق الجملة</h3>
+    <div class="speed-options">
+      <button class="speed-option" data-speed=".5" onclick="setSpeed(.5,this)">
+        بطيء جدًا<small>0.5x</small>
+      </button>
+      <button class="speed-option" data-speed=".75" onclick="setSpeed(.75,this)">
+        بطيء<small>0.75x</small>
+      </button>
+      <button class="speed-option active" data-speed="1" onclick="setSpeed(1,this)">
+        طبيعي<small>1x</small>
+      </button>
+      <button class="speed-option" data-speed="1.15" onclick="setSpeed(1.15,this)">
+        سريع<small>1.15x</small>
+      </button>
     </div>
   </div>
 
@@ -429,96 +353,142 @@ input:focus, textarea:focus {
   </div>
 </section>
 
-<!-- الكلمة الخاصة -->
+<!-- الكتابة الحرة -->
+
 <section class="section" id="custom">
-  <h2>اكتب أي كلمة تريد تعلم نطقها</h2>
+  <h2>اكتب وتعلم النطق</h2>
 
-  <div class="card">
-    <label for="customWord">اكتب الكلمة بالإنجليزية:</label>
-    <input id="customWord" type="text" placeholder="Example: Beautiful" autocomplete="off">
-
-    <button class="action" onclick="analyzeCustomWord()">تحليل الكلمة</button>
-
-    <div id="customResult" style="display:none">
-      <div class="word" id="customDisplay"></div>
-
-      <h3 style="text-align:center">تقسيم الكلمة إلى مقاطع</h3>
-      <div class="syllables" id="syllableResult"></div>
-
-      <p class="stress-note" id="stressNote"></p>
-
-      <div class="controls">
-        <button class="action" onclick="speakCustom(1)">🔊 نطق طبيعي</button>
-        <button class="action secondary" onclick="speakCustom(.5)">🐢 بطيء جدًا</button>
-        <button class="action secondary" onclick="speakCustom(.75)">نطق بطيء</button>
-        <button class="action secondary" onclick="speakCustom(1.15)">نطق أسرع</button>
-      </div>
-
-      <div class="controls">
-        <button class="action green" onclick="playSyllables()">🎧 تدرب على المقاطع</button>
-        <button class="action secondary" onclick="speakCustom(1)">اسمع الكلمة كاملة</button>
-      </div>
-    </div>
-
-    <div class="status" id="customStatus"></div>
+  <div class="hint">
+    اكتبي أي كلمة أو جملة تريدين تعلم نطقها.
+    يمكنك الكتابة باللغة العربية أو الإنجليزية.
   </div>
 
   <div class="card">
-    <h3>سرعة النطق</h3>
-    <div class="speed-options">
-      <button class="speed-option" onclick="setSpeed(.5,this)">
-        بطيء جدًا
-        <small>0.5x</small>
-      </button>
-      <button class="speed-option" onclick="setSpeed(.75,this)">
-        بطيء
-        <small>0.75x</small>
-      </button>
-      <button class="speed-option active" onclick="setSpeed(1,this)">
-        طبيعي
-        <small>1x</small>
-      </button>
-      <button class="speed-option" onclick="setSpeed(1.15,this)">
-        أسرع
-        <small>1.15x</small>
-      </button>
+    <label for="customWord">اكتب كلمة أو جملة:</label>
+
+    <textarea
+      id="customWord"
+      rows="3"
+      placeholder="Beautiful&#10;How are you?&#10;مرحبا كيف حالك؟"
+      dir="auto"
+    ></textarea>
+
+    <button class="action" onclick="analyzeCustomWord()">
+      تحليل النص
+    </button>
+
+    <div id="customResult" style="display:none">
+
+      <div class="word" id="customDisplay" dir="auto"></div>
+
+      <div class="controls">
+        <button class="action" onclick="speakCustom(.5)">
+          🐢 بطيء جدًا
+        </button>
+
+        <button class="action secondary" onclick="speakCustom(.75)">
+          بطيء
+        </button>
+
+        <button class="action green" onclick="speakCustom(1)">
+          🔊 طبيعي
+        </button>
+
+        <button class="action secondary" onclick="speakCustom(1.15)">
+          سريع
+        </button>
+      </div>
+
+      <h3 style="text-align:center">سرعة النطق المختارة</h3>
+
+      <div class="speed-options">
+        <button class="speed-option" data-speed=".5" onclick="setSpeed(.5,this)">
+          بطيء جدًا<small>0.5x</small>
+        </button>
+
+        <button class="speed-option" data-speed=".75" onclick="setSpeed(.75,this)">
+          بطيء<small>0.75x</small>
+        </button>
+
+        <button class="speed-option active" data-speed="1" onclick="setSpeed(1,this)">
+          طبيعي<small>1x</small>
+        </button>
+
+        <button class="speed-option" data-speed="1.15" onclick="setSpeed(1.15,this)">
+          سريع<small>1.15x</small>
+        </button>
+      </div>
+
+      <div id="englishSyllableArea">
+        <h3 style="text-align:center">تقسيم الكلمة إلى مقاطع صوتية</h3>
+
+        <div class="syllables" id="syllableResult"></div>
+
+        <p class="stress-note" id="stressNote"></p>
+
+        <div class="controls">
+          <button class="action green" onclick="playSyllables()">
+            🎧 تدرب على المقاطع
+          </button>
+        </div>
+      </div>
+
+      <div id="arabicTextNote" class="hint" style="display:none">
+        يمكنك الاستماع إلى النص العربي بالسرعات المختلفة.
+      </div>
+
     </div>
-    <p class="stress-note">السرعة تتحكم في وضوح النطق، وليست مقياسًا لصحة النطق.</p>
+
+    <div class="status" id="customStatus"></div>
   </div>
 
   <div class="hint">
     <strong>ما معنى المقاطع الصوتية؟</strong><br>
     الكلمة الطويلة يمكن تقسيمها إلى أجزاء صغيرة.
     نسمع كل جزء، ثم نربط الأجزاء لننطق الكلمة كاملة.
-    المقطع المميز باللون البرتقالي هو المقطع الذي يحمل النبرة.
+    المقطع البرتقالي يمثل النبرة الأساسية.
   </div>
 </section>
 
 <!-- التدريب -->
+
 <section class="section" id="practice">
   <h2>تدرب على نطقك</h2>
 
   <div class="card">
     <h3>1. استمع إلى الكلمة</h3>
     <div class="word" id="practiceWord">Apple</div>
-    <button class="action" onclick="speakPracticeWord()">🔊 اسمع</button>
-    <button class="action secondary" onclick="nextPracticeWord()">كلمة جديدة</button>
+
+    <div class="controls">
+      <button class="action" onclick="speakPracticeWord()">🔊 اسمع</button>
+      <button class="action secondary" onclick="nextPracticeWord()">كلمة جديدة</button>
+    </div>
   </div>
 
   <div class="card">
     <h3>2. تحدث وكرر الكلمة</h3>
-    <button class="action green" id="recognitionButton" onclick="startRecognition()">🎤 ابدأ التحدث</button>
-    <p id="recognitionResult" class="status">اضغط على الميكروفون وقل الكلمة.</p>
+
+    <button class="action green" id="recognitionButton" onclick="startRecognition()">
+      🎤 ابدأ التحدث
+    </button>
+
+    <p id="recognitionResult" class="status">
+      اضغط على الميكروفون وقل الكلمة.
+    </p>
   </div>
 
   <div class="card">
     <h3>3. سجل صوتك</h3>
     <p>سجل صوتك واستمع إليه لمقارنته بالنطق الصحيح.</p>
+
     <div class="controls">
       <button class="action red" onclick="startRecording()">● تسجيل</button>
       <button class="action secondary" onclick="stopRecording()">إيقاف</button>
     </div>
-    <audio id="recordedAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+
+    <audio id="recordedAudio" controls
+      style="width:100%;margin-top:12px;display:none"></audio>
+
     <p id="recordStatus" class="status"></p>
   </div>
 </section>
@@ -530,64 +500,91 @@ input:focus, textarea:focus {
 </div>
 
 <script>
+
 // ==============================
-// إعدادات الصوت
+// إعدادات الصوت العربي والإنجليزي
 // ==============================
 
 let selectedSpeed = 1;
 let englishVoice = null;
+let arabicVoice = null;
 
-function loadVoices() {
+function loadVoices(){
   const voices = speechSynthesis.getVoices();
+
   englishVoice =
-    voices.find(v => v.lang === "en-US" && /Google|Microsoft|Samantha/i.test(v.name)) ||
+    voices.find(v => v.lang === "en-US" &&
+    /Google|Microsoft|Samantha/i.test(v.name)) ||
     voices.find(v => v.lang === "en-US") ||
     voices.find(v => v.lang.startsWith("en-")) ||
     null;
+
+  arabicVoice =
+    voices.find(v => v.lang === "ar-EG") ||
+    voices.find(v => v.lang.startsWith("ar")) ||
+    null;
 }
 
-loadVoices();
-speechSynthesis.onvoiceschanged = loadVoices;
+if("speechSynthesis" in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
 
-function speak(text, rate = selectedSpeed) {
-  if (!("speechSynthesis" in window)) {
+function detectLanguage(text){
+  return /[\u0600-\u06FF]/.test(text) ? "ar-EG" : "en-US";
+}
+
+function speak(text,rate=selectedSpeed){
+  if(!("speechSynthesis" in window)){
     alert("المتصفح لا يدعم تشغيل النطق الصوتي.");
     return;
   }
 
   speechSynthesis.cancel();
 
+  const language = detectLanguage(text);
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
+
+  utterance.lang = language;
   utterance.rate = rate;
   utterance.pitch = 1;
   utterance.volume = 1;
 
-  if (englishVoice) {
+  if(language === "ar-EG" && arabicVoice){
+    utterance.voice = arabicVoice;
+  }
+
+  if(language === "en-US" && englishVoice){
     utterance.voice = englishVoice;
   }
 
   speechSynthesis.speak(utterance);
 }
 
-function setSpeed(speed, button) {
+// ==============================
+// السرعات
+// ==============================
+
+function setSpeed(speed,button){
   selectedSpeed = speed;
 
-  document.querySelectorAll(".speed-option").forEach(btn => {
+  document.querySelectorAll(".speed-option").forEach(btn=>{
     btn.classList.remove("active");
-  });
 
-  button.classList.add("active");
+    if(Number(btn.dataset.speed) === speed){
+      btn.classList.add("active");
+    }
+  });
 }
 
 // ==============================
 // التنقل بين الأقسام
 // ==============================
 
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
 
     tab.classList.add("active");
     document.getElementById(tab.dataset.section).classList.add("active");
@@ -629,7 +626,7 @@ const letters = [
 
 let letterIndex = 0;
 
-function renderLetters() {
+function renderLetters(){
   const item = letters[letterIndex];
 
   document.getElementById("letterDisplay").textContent =
@@ -639,42 +636,47 @@ function renderLetters() {
     item[1] + " — " + item[2];
 }
 
-function speakLetter() {
+function speakLetter(){
   speak(letters[letterIndex][0]);
 }
 
-function speakLetterSound() {
+function speakLetterSound(){
   const sounds = {
-    A:"æ", B:"buh", C:"kuh", D:"duh",
-    E:"eh", F:"fff", G:"guh", H:"hhh",
-    I:"ih", J:"juh", K:"kuh", L:"lll",
-    M:"mmm", N:"nnn", O:"ah", P:"puh",
-    Q:"kwuh", R:"rrr", S:"sss", T:"tuh",
-    U:"uh", V:"vvv", W:"wuh", X:"ks",
-    Y:"yuh", Z:"zzz"
+    A:"æ",B:"buh",C:"kuh",D:"duh",
+    E:"eh",F:"fff",G:"guh",H:"hhh",
+    I:"ih",J:"juh",K:"kuh",L:"lll",
+    M:"mmm",N:"nnn",O:"ah",P:"puh",
+    Q:"kwuh",R:"rrr",S:"sss",T:"tuh",
+    U:"uh",V:"vvv",W:"wuh",X:"ks",
+    Y:"yuh",Z:"zzz"
   };
 
   speak(sounds[letters[letterIndex][0]]);
 }
 
-function previousLetter() {
-  letterIndex = (letterIndex - 1 + letters.length) % letters.length;
+function previousLetter(){
+  letterIndex = (letterIndex-1+letters.length)%letters.length;
   renderLetters();
 }
 
-function nextLetter() {
-  letterIndex = (letterIndex + 1) % letters.length;
+function nextLetter(){
+  letterIndex = (letterIndex+1)%letters.length;
   renderLetters();
 }
 
 const letterGrid = document.getElementById("letterGrid");
 
-letters.forEach((item,index) => {
+letters.forEach((item,index)=>{
   const btn = document.createElement("button");
   btn.className = "example";
-  btn.innerHTML = "<strong>" + item[0] + "</strong>" + item[1];
 
-  btn.onclick = () => {
+  const strong = document.createElement("strong");
+  strong.textContent = item[0];
+
+  btn.appendChild(strong);
+  btn.appendChild(document.createTextNode(item[1]));
+
+  btn.onclick = ()=>{
     letterIndex = index;
     renderLetters();
     speakLetter();
@@ -683,8 +685,8 @@ letters.forEach((item,index) => {
   letterGrid.appendChild(btn);
 });
 
-function completeLetter() {
-  saveProgress("letter-" + letterIndex);
+function completeLetter(){
+  saveProgress("letter-"+letterIndex);
   nextLetter();
 }
 
@@ -703,30 +705,39 @@ const soundWords = [
 
 let soundIndex = 0;
 
-function renderSound() {
+function renderSound(){
   const item = soundWords[soundIndex];
   document.getElementById("soundWord").textContent = item.word;
   document.getElementById("soundArabic").textContent = item.arabic;
 }
 
-function speakSoundWord() {
+function speakSoundWord(){
   speak(soundWords[soundIndex].word);
 }
 
-function speakSoundParts() {
+function speakSoundParts(){
   const parts = soundWords[soundIndex].parts;
-  parts.forEach((part,i) => {
-    setTimeout(() => speak(part,.7), i * 850);
+
+  speechSynthesis.cancel();
+
+  parts.forEach((part,i)=>{
+    const utterance = new SpeechSynthesisUtterance(part);
+    utterance.lang = "en-US";
+    utterance.rate = .7;
+
+    if(englishVoice) utterance.voice = englishVoice;
+
+    speechSynthesis.speak(utterance);
   });
 }
 
-function nextSound() {
-  soundIndex = (soundIndex + 1) % soundWords.length;
+function nextSound(){
+  soundIndex = (soundIndex+1)%soundWords.length;
   renderSound();
 }
 
-function previousSound() {
-  soundIndex = (soundIndex - 1 + soundWords.length) % soundWords.length;
+function previousSound(){
+  soundIndex = (soundIndex-1+soundWords.length)%soundWords.length;
   renderSound();
 }
 
@@ -753,31 +764,31 @@ const words = [
 
 let wordIndex = 0;
 
-function renderWord() {
+function renderWord(){
   document.getElementById("wordDisplay").textContent = words[wordIndex][0];
   document.getElementById("wordArabic").textContent = words[wordIndex][1];
 }
 
-function speakCurrentWord() {
+function speakCurrentWord(){
   speak(words[wordIndex][0]);
 }
 
-function speakCurrentWordSlow() {
-  speak(words[wordIndex][0],.65);
+function speakCurrentWordSlow(){
+  speak(words[wordIndex][0],.5);
 }
 
-function nextWord() {
-  wordIndex = (wordIndex + 1) % words.length;
+function nextWord(){
+  wordIndex = (wordIndex+1)%words.length;
   renderWord();
 }
 
-function previousWord() {
-  wordIndex = (wordIndex - 1 + words.length) % words.length;
+function previousWord(){
+  wordIndex = (wordIndex-1+words.length)%words.length;
   renderWord();
 }
 
-function completeWord() {
-  saveProgress("word-" + wordIndex);
+function completeWord(){
+  saveProgress("word-"+wordIndex);
   nextWord();
 }
 
@@ -797,31 +808,31 @@ const sentences = [
 
 let sentenceIndex = 0;
 
-function renderSentence() {
+function renderSentence(){
   document.getElementById("sentenceDisplay").textContent = sentences[sentenceIndex][0];
   document.getElementById("sentenceArabic").textContent = sentences[sentenceIndex][1];
 }
 
-function speakSentence() {
+function speakSentence(){
   speak(sentences[sentenceIndex][0]);
 }
 
-function speakSentenceSlow() {
-  speak(sentences[sentenceIndex][0],.7);
+function speakSentenceSlow(){
+  speak(sentences[sentenceIndex][0],.5);
 }
 
-function nextSentence() {
-  sentenceIndex = (sentenceIndex + 1) % sentences.length;
+function nextSentence(){
+  sentenceIndex = (sentenceIndex+1)%sentences.length;
   renderSentence();
 }
 
-function previousSentence() {
-  sentenceIndex = (sentenceIndex - 1 + sentences.length) % sentences.length;
+function previousSentence(){
+  sentenceIndex = (sentenceIndex-1+sentences.length)%sentences.length;
   renderSentence();
 }
 
-function completeSentence() {
-  saveProgress("sentence-" + sentenceIndex);
+function completeSentence(){
+  saveProgress("sentence-"+sentenceIndex);
   nextSentence();
 }
 
@@ -830,59 +841,56 @@ function completeSentence() {
 // ==============================
 
 const syllableDictionary = {
-  apple:       {parts:["ap","ple"], stress:0},
-  banana:      {parts:["ba","na","na"], stress:1},
-  beautiful:   {parts:["beau","ti","ful"], stress:0},
-  computer:    {parts:["com","pu","ter"], stress:1},
-  hello:       {parts:["hel","lo"], stress:1},
-  water:       {parts:["wa","ter"], stress:0},
-  english:     {parts:["eng","lish"], stress:0},
-  america:     {parts:["a","mer","i","ca"], stress:1},
-  important:   {parts:["im","por","tant"], stress:1},
-  education:   {parts:["ed","u","ca","tion"], stress:2},
-  teacher:     {parts:["teach","er"], stress:0},
-  morning:     {parts:["morn","ing"], stress:0},
-  family:      {parts:["fam","i","ly"], stress:0},
-  practice:    {parts:["prac","tice"], stress:0},
-  together:    {parts:["to","geth","er"], stress:1},
-  remember:    {parts:["re","mem","ber"], stress:1},
-  delicious:   {parts:["de","li","cious"], stress:1},
-  tomorrow:    {parts:["to","mor","row"], stress:1},
-  fantastic:   {parts:["fan","tas","tic"], stress:1},
-  wonderful:   {parts:["won","der","ful"], stress:0},
-  elephant:    {parts:["el","e","phant"], stress:0},
-  chocolate:   {parts:["choc","o","late"], stress:0},
-  family:      {parts:["fam","i","ly"], stress:0},
-  America:     {parts:["A","mer","i","ca"], stress:1}
+  apple:{parts:["ap","ple"],stress:0},
+  banana:{parts:["ba","na","na"],stress:1},
+  beautiful:{parts:["beau","ti","ful"],stress:0},
+  computer:{parts:["com","pu","ter"],stress:1},
+  hello:{parts:["hel","lo"],stress:1},
+  water:{parts:["wa","ter"],stress:0},
+  english:{parts:["eng","lish"],stress:0},
+  america:{parts:["a","mer","i","ca"],stress:1},
+  important:{parts:["im","por","tant"],stress:1},
+  education:{parts:["ed","u","ca","tion"],stress:2},
+  teacher:{parts:["teach","er"],stress:0},
+  morning:{parts:["morn","ing"],stress:0},
+  family:{parts:["fam","i","ly"],stress:0},
+  practice:{parts:["prac","tice"],stress:0},
+  together:{parts:["to","geth","er"],stress:1},
+  remember:{parts:["re","mem","ber"],stress:1},
+  delicious:{parts:["de","li","cious"],stress:1},
+  tomorrow:{parts:["to","mor","row"],stress:1},
+  fantastic:{parts:["fan","tas","tic"],stress:1},
+  wonderful:{parts:["won","der","ful"],stress:0},
+  elephant:{parts:["el","e","phant"],stress:0},
+  chocolate:{parts:["choc","o","late"],stress:0}
 };
 
-// تقسيم تقريبي للكلمات غير الموجودة في القاموس.
-// لا يغني عن قاموس نطق متخصص.
-function guessSyllables(word) {
+// تقسيم تقريبي للكلمات غير الموجودة في القاموس
+
+function guessSyllables(word){
   const clean = word.toLowerCase().replace(/[^a-z]/g,"");
 
-  if (!clean) {
+  if(!clean){
     return {parts:[word],stress:0,approximate:true};
   }
 
   const groups = clean.match(/[aeiouy]+/g) || [clean];
   let count = groups.length;
 
-  if (clean.endsWith("e") && count > 1 && !clean.endsWith("le")) {
+  if(clean.endsWith("e") && count>1 && !clean.endsWith("le")){
     count--;
   }
 
   count = Math.max(1,count);
 
-  if (count === 1) {
+  if(count===1){
     return {parts:[word],stress:0,approximate:true};
   }
 
-  // تقسيم إرشادي مبسط، وليس تحليلًا صوتيًا دقيقًا.
-  const size = Math.ceil(clean.length / count);
+  const size = Math.ceil(clean.length/count);
   const parts = [];
 
-  for (let i=0;i<clean.length;i+=size) {
+  for(let i=0;i<clean.length;i+=size){
     parts.push(clean.slice(i,i+size));
   }
 
@@ -893,10 +901,10 @@ function guessSyllables(word) {
   };
 }
 
-function getSyllables(word) {
+function getSyllables(word){
   const key = word.toLowerCase().replace(/[^a-z]/g,"");
 
-  if (syllableDictionary[key]) {
+  if(syllableDictionary[key]){
     return {
       ...syllableDictionary[key],
       approximate:false
@@ -906,47 +914,68 @@ function getSyllables(word) {
   return guessSyllables(word);
 }
 
+// ==============================
+// الكتابة الحرة بالعربية والإنجليزية
+// ==============================
+
 let currentCustomWord = "";
 let currentSyllables = null;
 
-function analyzeCustomWord() {
+function analyzeCustomWord(){
   const input = document.getElementById("customWord");
   const word = input.value.trim();
 
   const status = document.getElementById("customStatus");
   const result = document.getElementById("customResult");
 
-  if (!word) {
-    status.textContent = "اكتب كلمة إنجليزية أولاً.";
-    result.style.display = "none";
-    return;
-  }
-
-  if (!/^[a-zA-Z'-]+$/.test(word)) {
-    status.textContent = "من فضلك اكتب الكلمة باللغة الإنجليزية.";
+  if(!word){
+    status.textContent = "اكتب كلمة أو جملة أولاً.";
     result.style.display = "none";
     return;
   }
 
   currentCustomWord = word;
-  currentSyllables = getSyllables(word);
 
-  document.getElementById("customDisplay").textContent = word;
+  const isArabic = detectLanguage(word)==="ar-EG";
+  const isSingleEnglishWord =
+    !isArabic && !/\s/.test(word) && /^[a-zA-Z'-]+$/.test(word);
 
-  renderSyllables();
+  const display = document.getElementById("customDisplay");
+
+  display.textContent = word;
+  display.style.direction = isArabic ? "rtl" : "ltr";
+
+  document.getElementById("englishSyllableArea").style.display =
+    isArabic ? "none" : "block";
+
+  document.getElementById("arabicTextNote").style.display =
+    isArabic ? "block" : "none";
+
+  if(isSingleEnglishWord){
+    currentSyllables = getSyllables(word);
+    renderSyllables();
+  }else{
+    currentSyllables = null;
+
+    document.getElementById("syllableResult").replaceChildren();
+
+    document.getElementById("stressNote").textContent =
+      "تقسيم المقاطع متاح للكلمات الإنجليزية المفردة فقط.";
+  }
 
   result.style.display = "block";
-  status.textContent = "يمكنك الآن الاستماع والتدرب.";
+  status.textContent = "النص جاهز للاستماع والتدريب.";
 }
 
-function renderSyllables() {
+function renderSyllables(){
   const container = document.getElementById("syllableResult");
   container.replaceChildren();
 
-  currentSyllables.parts.forEach((part,index) => {
+  currentSyllables.parts.forEach((part,index)=>{
     const span = document.createElement("span");
+
     span.className = "syllable" +
-      (index === currentSyllables.stress ? " stressed" : "");
+      (index===currentSyllables.stress ? " stressed" : "");
 
     span.textContent = part;
     container.appendChild(span);
@@ -954,47 +983,74 @@ function renderSyllables() {
 
   const note = document.getElementById("stressNote");
 
-  if (currentSyllables.approximate) {
+  if(currentSyllables.approximate){
     note.textContent =
-      "هذا تقسيم تقريبي آلي، وقد لا يطابق المقاطع أو النبرة الصحيحة في القاموس.";
-  } else {
+      "هذا تقسيم تقريبي آلي، وقد لا يطابق المقاطع أو النبرة الصحيحة.";
+  }else{
     note.textContent =
-      "المقطع البرتقالي هو المقطع الذي يحمل النبرة الأساسية في الكلمة.";
+      "المقطع البرتقالي هو المقطع الذي يحمل النبرة الأساسية.";
   }
 }
 
-function speakCustom(rate = selectedSpeed) {
-  if (!currentCustomWord) {
+function speakCustom(rate=selectedSpeed){
+  if(!currentCustomWord){
     analyzeCustomWord();
-    if (!currentCustomWord) return;
+    if(!currentCustomWord) return;
   }
 
   speak(currentCustomWord,rate);
 }
 
-function playSyllables() {
-  if (!currentCustomWord) {
-    analyzeCustomWord();
-    if (!currentCustomWord) return;
+// نطق المقاطع بالتتابع ثم الكلمة كاملة
+
+function playSyllables(){
+  if(!currentCustomWord) return;
+
+  if(!currentSyllables){
+    speakCustom(1);
+    return;
   }
 
+  speechSynthesis.cancel();
+
   const parts = currentSyllables.parts;
+  let index = 0;
 
-  // المقاطع المنفردة تدريب تقريبي؛ النطق المتصل للكلمة
-  // هو المرجع الأفضل لسماع شكل الكلمة الطبيعي.
-  parts.forEach((part,index) => {
-    setTimeout(() => {
-      speak(part,.7);
-    }, index * 1000);
-  });
+  function playNext(){
+    if(index>=parts.length){
+      const finalWord = new SpeechSynthesisUtterance(currentCustomWord);
+      finalWord.lang = "en-US";
+      finalWord.rate = 1;
 
-  setTimeout(() => {
-    speak(currentCustomWord,1);
-  }, parts.length * 1000);
+      if(englishVoice) finalWord.voice = englishVoice;
+
+      speechSynthesis.speak(finalWord);
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(parts[index]);
+    utterance.lang = "en-US";
+    utterance.rate = .7;
+
+    if(englishVoice) utterance.voice = englishVoice;
+
+    index++;
+
+    utterance.onend = ()=>{
+      setTimeout(playNext,250);
+    };
+
+    speechSynthesis.speak(utterance);
+  }
+
+  playNext();
 }
 
-document.getElementById("customWord").addEventListener("keydown",e => {
-  if (e.key === "Enter") analyzeCustomWord();
+document.getElementById("customWord").addEventListener("keydown",e=>{
+  if(e.key==="Enter" && !e.shiftKey){
+    e.preventDefault();
+    analyzeCustomWord();
+  }
 });
 
 // ==============================
@@ -1008,34 +1064,35 @@ const practiceWords = [
   "English","Morning","Teacher","Banana"
 ];
 
-function renderPractice() {
+function renderPractice(){
   document.getElementById("practiceWord").textContent =
     practiceWords[practiceIndex];
 }
 
-function speakPracticeWord() {
+function speakPracticeWord(){
   speak(practiceWords[practiceIndex]);
 }
 
-function nextPracticeWord() {
-  practiceIndex = (practiceIndex + 1) % practiceWords.length;
+function nextPracticeWord(){
+  practiceIndex = (practiceIndex+1)%practiceWords.length;
   renderPractice();
 
   document.getElementById("recognitionResult").textContent =
     "استمع إلى الكلمة الجديدة ثم كررها.";
 }
 
-function startRecognition() {
+function startRecognition(){
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  if (!SpeechRecognition) {
+  if(!SpeechRecognition){
     document.getElementById("recognitionResult").textContent =
       "التعرف على الصوت غير مدعوم في هذا المتصفح. جرب Chrome.";
     return;
   }
 
   const recognition = new SpeechRecognition();
+
   recognition.lang = "en-US";
   recognition.interimResults = false;
   recognition.maxAlternatives = 3;
@@ -1043,16 +1100,27 @@ function startRecognition() {
   document.getElementById("recognitionResult").textContent =
     "استمع إليك الآن... تحدث بالإنجليزية.";
 
-  recognition.onresult = event => {
+  recognition.onresult = event=>{
     const spoken = event.results[0][0].transcript;
     const expected = practiceWords[practiceIndex];
 
-    document.getElementById("recognitionResult").textContent =
+    const result = document.getElementById("recognitionResult");
+
+    result.textContent =
       "ما سمعه التطبيق: " + spoken +
       " | الكلمة المطلوبة: " + expected;
+
+    const heard = spoken.toLowerCase().trim();
+    const target = expected.toLowerCase().trim();
+
+    if(heard===target){
+      result.textContent += " ✓ تطابق النص المتعرف عليه!";
+    }else{
+      result.textContent += " حاول مرة أخرى.";
+    }
   };
 
-  recognition.onerror = event => {
+  recognition.onerror = event=>{
     document.getElementById("recognitionResult").textContent =
       "تعذر التعرف على الصوت: " + event.error;
   };
@@ -1068,14 +1136,20 @@ let mediaRecorder = null;
 let audioChunks = [];
 let recordingStream = null;
 
-async function startRecording() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+async function startRecording(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
     document.getElementById("recordStatus").textContent =
       "التسجيل يحتاج إلى اتصال آمن HTTPS ومتصفح يدعم الميكروفون.";
     return;
   }
 
-  try {
+  if(mediaRecorder && mediaRecorder.state==="recording"){
+    document.getElementById("recordStatus").textContent =
+      "التسجيل يعمل بالفعل.";
+    return;
+  }
+
+  try{
     recordingStream = await navigator.mediaDevices.getUserMedia({
       audio:true
     });
@@ -1084,14 +1158,17 @@ async function startRecording() {
 
     mediaRecorder = new MediaRecorder(recordingStream);
 
-    mediaRecorder.ondataavailable = event => {
-      if (event.data.size > 0) {
+    mediaRecorder.ondataavailable = event=>{
+      if(event.data.size>0){
         audioChunks.push(event.data);
       }
     };
 
-    mediaRecorder.onstop = () => {
-      const audioBlob = new Blob(audioChunks,{type:"audio/webm"});
+    mediaRecorder.onstop = ()=>{
+      const audioBlob = new Blob(audioChunks,{
+        type:mediaRecorder.mimeType || "audio/webm"
+      });
+
       const audioURL = URL.createObjectURL(audioBlob);
 
       const player = document.getElementById("recordedAudio");
@@ -1101,8 +1178,8 @@ async function startRecording() {
       document.getElementById("recordStatus").textContent =
         "تم التسجيل. استمع إلى صوتك.";
 
-      if (recordingStream) {
-        recordingStream.getTracks().forEach(track => track.stop());
+      if(recordingStream){
+        recordingStream.getTracks().forEach(track=>track.stop());
         recordingStream = null;
       }
     };
@@ -1112,15 +1189,18 @@ async function startRecording() {
     document.getElementById("recordStatus").textContent =
       "جاري التسجيل...";
 
-  } catch(error) {
+  }catch(error){
     document.getElementById("recordStatus").textContent =
       "لم نتمكن من تشغيل الميكروفون. تحقق من الأذونات.";
   }
 }
 
-function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state === "recording") {
+function stopRecording(){
+  if(mediaRecorder && mediaRecorder.state==="recording"){
     mediaRecorder.stop();
+  }else{
+    document.getElementById("recordStatus").textContent =
+      "لا يوجد تسجيل يعمل حاليًا.";
   }
 }
 
@@ -1128,35 +1208,50 @@ function stopRecording() {
 // حفظ التقدم
 // ==============================
 
-let completedItems = JSON.parse(
-  localStorage.getItem("speakeasyProgress") || "[]"
-);
+let completedItems = [];
 
-function saveProgress(item) {
-  if (!completedItems.includes(item)) {
+try{
+  completedItems = JSON.parse(
+    localStorage.getItem("speakeasyProgress") || "[]"
+  );
+
+  if(!Array.isArray(completedItems)) completedItems = [];
+}catch(error){
+  completedItems = [];
+}
+
+function saveProgress(item){
+  if(!completedItems.includes(item)){
     completedItems.push(item);
-    localStorage.setItem(
-      "speakeasyProgress",
-      JSON.stringify(completedItems)
-    );
+
+    try{
+      localStorage.setItem(
+        "speakeasyProgress",
+        JSON.stringify(completedItems)
+      );
+    }catch(error){}
   }
 
   updateProgress();
 }
 
-function updateProgress() {
+function updateProgress(){
   const total = 26 + words.length + sentences.length;
+
   const percent = Math.min(
     100,
-    Math.round(completedItems.length / total * 100)
+    Math.round(completedItems.length/total*100)
   );
 
-  document.getElementById("progressText").textContent = percent + "%";
-  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressText").textContent =
+    percent+"%";
+
+  document.getElementById("progressFill").style.width =
+    percent+"%";
 }
 
 // ==============================
-// تشغيل أولي
+// التشغيل الأولي
 // ==============================
 
 renderLetters();
