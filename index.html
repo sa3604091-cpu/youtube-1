@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -527,11 +526,48 @@ textarea {
 
         <p class="stress-note" id="stressNote"></p>
 
+        <h3 style="text-align:center">اختاري سرعة التدريب</h3>
+
+        <div class="speed-options">
+          <button class="speed-option" onclick="selectTrainingSpeed(.25,this)">
+            بطيء جدًا<small>0.25x</small>
+          </button>
+
+          <button class="speed-option" onclick="selectTrainingSpeed(.5,this)">
+            بطيء<small>0.5x</small>
+          </button>
+
+          <button class="speed-option" onclick="selectTrainingSpeed(.75,this)">
+            أبطأ<small>0.75x</small>
+          </button>
+
+          <button class="speed-option active" onclick="selectTrainingSpeed(1,this)">
+            طبيعي<small>1x</small>
+          </button>
+
+          <button class="speed-option" onclick="selectTrainingSpeed(1.25,this)">
+            أسرع<small>1.25x</small>
+          </button>
+
+          <button class="speed-option" onclick="selectTrainingSpeed(1.5,this)">
+            سريع<small>1.5x</small>
+          </button>
+
+          <button class="speed-option" onclick="selectTrainingSpeed(1.75,this)">
+            أسرع جدًا<small>1.75x</small>
+          </button>
+
+          <button class="speed-option" onclick="selectTrainingSpeed(2,this)">
+            سريع جدًا<small>2x</small>
+          </button>
+        </div>
+
         <div class="controls">
           <button class="action green" onclick="playSyllables()">
             🎧 تدرب على المقاطع
           </button>
-          <button class="action secondary" onclick="speakCustom(1)">
+
+          <button class="action secondary" onclick="speakCustom(trainingSpeed)">
             اسمع الكلمة كاملة
           </button>
         </div>
@@ -625,6 +661,7 @@ textarea {
 // ==============================
 
 let selectedSpeed = 1;
+let trainingSpeed = 1;
 let englishVoice = null;
 let arabicVoice = null;
 
@@ -689,6 +726,20 @@ function setSpeed(speed, button) {
   if (button) {
     button.classList.add("active");
   }
+}
+
+// سرعة التدريب الخاصة بالمقاطع والكلمة
+
+function selectTrainingSpeed(speed, button) {
+  trainingSpeed = speed;
+
+  const parent = button.parentElement;
+
+  parent.querySelectorAll(".speed-option").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
 }
 
 // ==============================
@@ -1137,6 +1188,8 @@ function renderSyllables() {
   }
 }
 
+// زر التدريب الأخضر يستخدم السرعة المختارة
+
 function playSyllables() {
   if (!currentCustomWord) {
     analyzeCustomWord();
@@ -1144,7 +1197,7 @@ function playSyllables() {
   }
 
   if (!currentSyllables) {
-    speakCustom(1);
+    speak(currentCustomWord,trainingSpeed);
     return;
   }
 
@@ -1155,7 +1208,7 @@ function playSyllables() {
 
   function playNext() {
     if (index >= parts.length) {
-      speak(currentCustomWord,1);
+      speak(currentCustomWord,trainingSpeed);
       return;
     }
 
@@ -1164,7 +1217,7 @@ function playSyllables() {
 
     const utterance = new SpeechSynthesisUtterance(part);
     utterance.lang = "en-US";
-    utterance.rate = .7;
+    utterance.rate = trainingSpeed;
 
     if (englishVoice) {
       utterance.voice = englishVoice;
